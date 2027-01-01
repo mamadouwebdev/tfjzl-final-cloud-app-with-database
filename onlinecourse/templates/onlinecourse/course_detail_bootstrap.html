@@ -58,18 +58,18 @@
                 <form action="{% url 'onlinecourse:submit' course.id %}" method="POST">
                     {% csrf token %}
                     {% for question in course.questions.all %}
-                        <div class="card mt-1">
-                            <div class="card-header">
-                                <h5>{{ question.content }}</h5>
-                            </div>
-                            <div class="form-group">
-                                {% for choice in question.choices.all %}
-                                    <fieldset class="form-check">
-                                        <input class="form-check-input" type="checkbox" name="choice_{{ choice.id }}" id="choice_{{ choice.id }}" value="{{ choice.id }}">
-                                        <label class="form-check-lable" for="choice_{{choice.id}}">{{ choice.content }}</label>
-                                    </fieldset>
-                                {% endfor %}
-                            </div>
+                    <div class="card mt-1">
+                        <div class="card-header">
+                            <h5>{{ question.content }}</h5>
+                        </div>
+                        <div class="form-group">
+                            {% for choice in question.choices.all %}
+                                <fieldset class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="choice_{{choice.id}}" id="choice_{{choice.id}}" value="{{choice.id}}">
+                                    <label class="form-check-lable" for="choice_{{choice.id}}">{{ choice.content }}</label>
+                                </fieldset>
+                            {% endfor %}
+                        </div>
                         </div>
                     {% endfor %}
                     <input class="btn btn-success btn-block" type="submit" value="Submit">
