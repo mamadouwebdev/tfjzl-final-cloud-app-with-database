@@ -145,7 +145,7 @@ def show_exam_result(request, course_id, submission_id) -> HttpResponse:
         context={
             "course": course,
             "grade": score,
-            "choices": sub_choices
+            "selected_ids": [choice.id for choice in sub_choices]
         }
     )
 
