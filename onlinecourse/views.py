@@ -123,6 +123,7 @@ def submit(request, course_id):
             args=(course_enrollment.course.id, sub.id)
             )
         )
+    return HttpResponse("Method not allowed!")
 
 def show_exam_result(request, course_id, submission_id) -> HttpResponse:
     course = get_object_or_404(Course, id=course_id)
@@ -137,7 +138,7 @@ def show_exam_result(request, course_id, submission_id) -> HttpResponse:
         selected_choices = choices.filter(is_correct=True)
 
         if set(selected_choices) == set(correct_choices):
-            score = question.grade
+            score += question.grade
 
     
 
