@@ -100,8 +100,8 @@ class Enrollment(models.Model):
 # One choice could belong to multiple submissions
 
 class Question(models.Model):
-    content = models.TextField()
-    grade = models.PositiveIntegerField()
+    content = models.CharField(max_length=200)
+    grade = models.PositiveIntegerField(default=50)
 
     course = models.ForeignKey(
         to=Course,
@@ -113,14 +113,14 @@ class Question(models.Model):
         return f"Question: {self.content}"
 
     def is_get_score(self, selected_ids) -> bool:
-        answers = self.choices.filter(is_correct=True).count()
+        all_answers = self.choices.filter(is_correct=True).count()
         seletected_answers = self.choices.filter(is_correct=True, id__in=selected_ids).count()
         
-        return True if (answers == seletected_answers) else False
+        return True if (all_answers == seletected_answers) else False
 
 
 class Choice(models.Model):
-    content = models.TextField()
+    content = models.CharField(max_length=200)
     is_correct = models.BooleanField(default=False)
 
     question = models.ForeignKey(

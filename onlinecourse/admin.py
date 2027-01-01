@@ -12,7 +12,7 @@ class LessonInline(admin.StackedInline):
 
 class QuestionInLine(admin.StackedInline):
     model = Question
-    extra = 3
+    extra = 2
 
 
 # Register your models here.
@@ -29,11 +29,12 @@ class LessonAdmin(admin.ModelAdmin):
 
 class ChoiceInline(admin.StackedInline):
     model = Choice
-    extra = 5
+    extra = 2
 
 
 class QuestionAdmin(admin.ModelAdmin):
     inlines = [ChoiceInline]
+    list_display = ["content"]
     search_fields = ["course__name"]
 
 class SubmissionAdmin(admin.ModelAdmin):
