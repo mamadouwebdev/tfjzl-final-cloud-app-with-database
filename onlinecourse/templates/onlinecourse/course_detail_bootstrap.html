@@ -56,6 +56,7 @@
             <button class="btn btn-primary btn-block" data-toggle="collapse" data-target="#exam">Start Exam</button>
             <div id="exam" class="collapse">
                 <form action="{% url 'onlinecourse:submit' course.id %}" method="POST">
+                    {% csrf token %}
                     {% for question in course.questions.all %}
                         <div class="card mt-1">
                             <div class="card-header">
