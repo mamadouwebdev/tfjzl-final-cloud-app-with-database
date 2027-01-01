@@ -128,16 +128,13 @@ def submit(request, course_id):
 def show_exam_result(request, course_id, submission_id) -> HttpResponse:
     course = get_object_or_404(Course, id=course_id)
     sub = get_object_or_404(Submission, id=submission_id)
-    choices = sub.choices.all()
+    sub_choices = sub.choices.all()
 
     score = 0
     questions = course.questions.all()
 
     for question in questions:
-        correct_choices = question.choices.filter(is_correct=True)
-        selected_choices = choices.filter(is_correct=True)
-
-        if set(selected_choices) == set(correct_choices):
+        if question.is_get_score(selected_ids=[choice.id for choice in sub_choices]):
             score += question.grade
 
     
@@ -147,8 +144,8 @@ def show_exam_result(request, course_id, submission_id) -> HttpResponse:
         "onlinecourse/exam_result_bootstrap.html",
         context={
             "course": course,
-            "score": score,
-            "choices": choices
+            "grade": score,
+            "choices": sub_choices
         }
     )
 

@@ -100,7 +100,7 @@ class Enrollment(models.Model):
 # One choice could belong to multiple submissions
 
 class Question(models.Model):
-    content = models.CharField(max_length=200)
+    question_text = models.CharField(max_length=200)
     grade = models.PositiveIntegerField(default=50)
 
     course = models.ForeignKey(
@@ -110,7 +110,7 @@ class Question(models.Model):
     )
 
     def __str__(self) -> str:
-        return f"Question: {self.content}"
+        return f"Question: {self.question_text}"
 
     def is_get_score(self, selected_ids) -> bool:
         all_answers = self.choices.filter(is_correct=True).count()
@@ -120,7 +120,7 @@ class Question(models.Model):
 
 
 class Choice(models.Model):
-    content = models.CharField(max_length=200)
+    choice_text = models.CharField(max_length=200)
     is_correct = models.BooleanField(default=False)
 
     question = models.ForeignKey(
@@ -129,9 +129,15 @@ class Choice(models.Model):
         related_name="choices"
     )
 
+    def __str__(self) -> str:
+        return f"Choice: {self.choice_text}"
+
 
 class Submission(models.Model):
-   enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
-   choices = models.ManyToManyField(Choice)
+    enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
+    choices = models.ManyToManyField(Choice)
 
-   sub_date = models.DateField(auto_now_add=True)
+    sub_date = models.DateField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"User: {self.enrollment.user.username}, Course: {self.enrollment.course.name}, Date: {self.sub_date}"
